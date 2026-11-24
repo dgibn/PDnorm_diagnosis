@@ -1,0 +1,1 @@
+../14_geomnorm_indoor_scale/verify.sh

@@ -1,0 +1,39 @@
+# --- weights and example data (too big for git; see README "Setup") ---
+checkpoints/
+data_examples/
+*.pth
+*.pt
+*.ckpt
+
+# --- experiment results: data, figures, logs ---
+*.json
+*.npz
+*.npy
+*.png
+*.jpg
+*.pdf
+*.csv
+*.pkl
+logs/
+*.out
+*.err
+*.log
+
+# --- raw point-cloud / label files ---
+*.bin
+*.label
+*.ply
+
+# --- smoke runs and scratch ---
+experiments/_throwaway/
+
+# --- Python / Jupyter / editor clutter ---
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+
+# --- not tracked ---
+experiments/mIOUS.ipynb

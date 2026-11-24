@@ -1,0 +1,13 @@
+diff --git a/src/snap.py b/src/snap.py
+index 9d98339..3e3a3aa 100644
+--- a/src/snap.py
++++ b/src/snap.py
+@@ -79,7 +79,7 @@ class SNAP(nn.Module):
+         self.input_encoder = InputEncoder(out_channels=out_channels)
+ 
+         # Define the backbone
+-        self.backbone = PointTransformerV3(in_channels=out_channels*4, enable_flash=True, 
++        self.backbone = PointTransformerV3(in_channels=out_channels*4, enable_flash=False, 
+                                             pdnorm_bn=use_pdnorm, pdnorm_ln=use_pdnorm, return_mid_points=return_mid_points)
+         backbone_out_channels = self.backbone.backbone_out_channels
+ 

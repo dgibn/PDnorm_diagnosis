@@ -1,0 +1,123 @@
+diff --git a/python_demo.py b/python_demo.py
+index cacaa95..841f289 100644
+--- a/python_demo.py
++++ b/python_demo.py
+@@ -247,44 +247,81 @@ class SegmentationModel:
+         return masks, text_out_list, iou_out_list
+ 
+     def visualize_results(self, point_cloud_data, masks, text_labels, iou_scores):
+-        ## Visualize results using PyVista
+-        
+-        # Create a PyVista plotter
+-        plotter = pv.Plotter()
+-        # Create a point cloud object
++        pv.start_xvfb()  # virtual display for headless server
++        plotter = pv.Plotter(off_screen=True)  # no display needed
++
+         point_cloud = pv.PolyData(point_cloud_data['coord'].cpu().numpy())
+-        # Make the point cloud grey in color
+         point_cloud['RGB'] = np.tile([0.7, 0.7, 0.7], (len(point_cloud_data['coord']), 1))
+-        # Add the point cloud to the plotter
+-        plotter.add_mesh(point_cloud, scalars='RGB', rgb=True, render_points_as_spheres=True, point_size=5, color='white', name='Point Cloud')
+-        
+-        # Add the masks to the plotter
++        plotter.add_mesh(point_cloud, scalars='RGB', rgb=True, render_points_as_spheres=True, point_size=5, name='Point Cloud')
++
+         for i, mask in enumerate(masks):
+-            # Get the points for the mask
+             mask_points = point_cloud_data['coord'][mask]
+-            # Create a PyVista mesh for the mask
++
++            # Skip empty masks
++            if len(mask_points) == 0:
++                print(f"Warning: mask for '{text_labels[i]}' is empty, skipping.")
++                continue
++
+             mask_mesh = pv.PolyData(mask_points.cpu().numpy())
+-            # Make the mask color red
+             mask_mesh['RGB'] = np.tile([1, 0, 0], (len(mask_points), 1))
+-            # Add the mask to the plotter
+             plotter.add_mesh(mask_mesh, scalars='RGB', rgb=True, render_points_as_spheres=True, point_size=5, name=f'Mask {i}')
+-            
+-            # Add the text label to the mask
++
+             out_str = f"{text_labels[i]}_{iou_scores[i][0]:.2f}"
+             label_point = mask_points.mean(axis=0).cpu().numpy()
+             plotter.add_point_labels(
+-                    [label_point],         # a list of 3D coords
+-                    [out_str],          # the corresponding string label
+-                    point_size=0,          # no visible marker, just text
+-                    font_size=14,
+-                    shape=None,            # no bounding shape behind text
+-                    fill_shape=False,
+-                    always_visible=True,    # keep it visible through geometry
+-                    text_color='red',
+-                )
+-
+-        # Show the plotter
+-        plotter.show()
++                [label_point],
++                [out_str],
++                point_size=0,
++                font_size=14,
++                shape=None,
++                fill_shape=False,
++                always_visible=True,
++                text_color='red',
++            )
++
++        # Save to file instead of showing interactively
++        plotter.screenshot("segmentation_result.png")
++        print("Saved visualization to segmentation_result.png")
++
++    # def visualize_results(self, point_cloud_data, masks, text_labels, iou_scores):
++    #     ## Visualize results using PyVista
++        
++    #     # Create a PyVista plotter
++    #     plotter = pv.Plotter()
++    #     # Create a point cloud object
++    #     point_cloud = pv.PolyData(point_cloud_data['coord'].cpu().numpy())
++    #     # Make the point cloud grey in color
++    #     point_cloud['RGB'] = np.tile([0.7, 0.7, 0.7], (len(point_cloud_data['coord']), 1))
++    #     # Add the point cloud to the plotter
++    #     plotter.add_mesh(point_cloud, scalars='RGB', rgb=True, render_points_as_spheres=True, point_size=5, color='white', name='Point Cloud')
++        
++    #     # Add the masks to the plotter
++    #     for i, mask in enumerate(masks):
++    #         # Get the points for the mask
++    #         mask_points = point_cloud_data['coord'][mask]
++    #         # Create a PyVista mesh for the mask
++    #         mask_mesh = pv.PolyData(mask_points.cpu().numpy())
++    #         # Make the mask color red
++    #         mask_mesh['RGB'] = np.tile([1, 0, 0], (len(mask_points), 1))
++    #         # Add the mask to the plotter
++    #         plotter.add_mesh(mask_mesh, scalars='RGB', rgb=True, render_points_as_spheres=True, point_size=5, name=f'Mask {i}')
++            
++    #         # Add the text label to the mask
++    #         out_str = f"{text_labels[i]}_{iou_scores[i][0]:.2f}"
++    #         label_point = mask_points.mean(axis=0).cpu().numpy()
++    #         plotter.add_point_labels(
++    #                 [label_point],         # a list of 3D coords
++    #                 [out_str],          # the corresponding string label
++    #                 point_size=0,          # no visible marker, just text
++    #                 font_size=14,
++    #                 shape=None,            # no bounding shape behind text
++    #                 fill_shape=False,
++    #                 always_visible=True,    # keep it visible through geometry
++    #                 text_color='red',
++    #             )
++
++    #     # Show the plotter
++    #     plotter.show()
+ 
+ 
+ if __name__ == "__main__":
+@@ -293,7 +330,7 @@ if __name__ == "__main__":
+     point_cloud_data = point_cloud.load_point_cloud("data_examples/KITTI/000000.bin")
+ 
+     # Load the model
+-    model = SegmentationModel(checkpoint_path="/home/thor/Projects/Lidar_Segmentation/checkpoints/SNAP_aerial_outdoor_indoor_epoch_19.pth", domain="Outdoor", grid_size=0.05)
++    model = SegmentationModel(checkpoint_path="/projects/vig/divs/SNAP/checkpoints/SNAP_Aerial.pth", domain="Aerial", grid_size=0.05)
+ 
+     # Intialize the model and run the model backbone to extract point features
+     point_cloud_data = model.intialize_pointcloud(point_cloud_data)

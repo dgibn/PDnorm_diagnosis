@@ -6,8 +6,8 @@
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --output=/projects/vig/divs/SNAP/experiments/04_joint_scannet_semantickitti/logs/%x_%j.out
-#SBATCH --error=/projects/vig/divs/SNAP/experiments/04_joint_scannet_semantickitti/logs/%x_%j.err
+#SBATCH --output=/projects/vig/divs/PDnorm_diagnosis/experiments/04_joint_scannet_semantickitti/logs/%x_%j.out
+#SBATCH --error=/projects/vig/divs/PDnorm_diagnosis/experiments/04_joint_scannet_semantickitti/logs/%x_%j.err
 
 # Gradient conflict between ScanNet and SemanticKITTI through ONE shared set of
 # plain BatchNorm/LayerNorm parameters -- the `nopdnorm` arm, on the two
@@ -40,7 +40,7 @@
 
 set -euo pipefail
 
-SNAP=/projects/vig/divs/SNAP
+SNAP=/projects/vig/divs/PDnorm_diagnosis
 RUN=$SNAP/experiments/04_joint_scannet_semantickitti
 cd "$SNAP"
 mkdir -p "$RUN/logs"

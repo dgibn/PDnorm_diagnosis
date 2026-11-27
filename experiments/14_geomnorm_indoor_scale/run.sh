@@ -6,8 +6,8 @@
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --output=/projects/vig/divs/SNAP/experiments/14_geomnorm_indoor_scale/logs/%x_%j.out
-#SBATCH --error=/projects/vig/divs/SNAP/experiments/14_geomnorm_indoor_scale/logs/%x_%j.err
+#SBATCH --output=/projects/vig/divs/PDnorm_diagnosis/experiments/14_geomnorm_indoor_scale/logs/%x_%j.out
+#SBATCH --error=/projects/vig/divs/PDnorm_diagnosis/experiments/14_geomnorm_indoor_scale/logs/%x_%j.err
 
 # RUN 14 -- geometry-normalised joint model, PLAIN BatchNorm, EVERYTHING AT
 # INDOOR SCALE (D_target = 7.346 m, run 07's mean robust ScanNet diagonal).
@@ -38,7 +38,7 @@
 
 set -euo pipefail
 
-SNAP=/projects/vig/divs/SNAP
+SNAP=/projects/vig/divs/PDnorm_diagnosis
 RUN=$SNAP/experiments/14_geomnorm_indoor_scale
 cd "$SNAP"
 mkdir -p "$RUN/logs"

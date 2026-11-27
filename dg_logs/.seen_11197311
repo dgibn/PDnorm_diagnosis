@@ -1,0 +1,22 @@
+[11197311] preflight ok: all 8 ranks see 8 GPUs
+[11197311] arm: native   tag: scratch_native
+[11197311] Traceback (most recent call last):
+[11197311] ValueError: ProcessGroupNCCL is only supported with GPUs, no GPUs found!
+[11197311] Traceback (most recent call last):
+[11197311] ValueError: ProcessGroupNCCL is only supported with GPUs, no GPUs found!
+[11197311] Traceback (most recent call last):
+[11197311] ValueError: ProcessGroupNCCL is only supported with GPUs, no GPUs found!
+[11197311] Traceback (most recent call last):
+[11197311] Traceback (most recent call last):
+[11197311] Traceback (most recent call last):
+[11197311]     ValueErrordist.init_process_group(backend="nccl", timeout=timedelta(minutes=20)): 
+[11197311] Traceback (most recent call last):
+[11197311] ValueError: ProcessGroupNCCL is only supported with GPUs, no GPUs found!
+[11197311] ValueError: ProcessGroupNCCL is only supported with GPUs, no GPUs found!
+[11197311] ValueError: ProcessGroupNCCL is only supported with GPUs, no GPUs found!
+[11197311] Traceback (most recent call last):
+[11197311] ValueError: ProcessGroupNCCL is only supported with GPUs, no GPUs found!
+[11197311] Traceback (most recent call last):
+[11197311]     raise ChildFailedError(
+[11197311] torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+[11197311] tools/train_branch_conflict.py FAILED

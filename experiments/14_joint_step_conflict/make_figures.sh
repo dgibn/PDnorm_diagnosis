@@ -2,7 +2,7 @@
 # Redraw run 14's figures from whatever JSON/NPZ is on disk, including mid-run
 # from the *_partial pair.  CPU only, ~1 min.
 set -euo pipefail
-SNAP=/projects/vig/divs/SNAP
+SNAP=/projects/vig/divs/PDnorm_diagnosis
 source "$(conda info --base)/etc/profile.d/conda.sh"
 conda activate Lidar_Seg
 export PYTHONPATH="$SNAP${PYTHONPATH:+:$PYTHONPATH}"

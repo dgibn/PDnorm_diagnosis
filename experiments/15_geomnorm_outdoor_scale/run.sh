@@ -6,8 +6,8 @@
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --output=/projects/vig/divs/SNAP/experiments/15_geomnorm_outdoor_scale/logs/%x_%j.out
-#SBATCH --error=/projects/vig/divs/SNAP/experiments/15_geomnorm_outdoor_scale/logs/%x_%j.err
+#SBATCH --output=/projects/vig/divs/PDnorm_diagnosis/experiments/15_geomnorm_outdoor_scale/logs/%x_%j.out
+#SBATCH --error=/projects/vig/divs/PDnorm_diagnosis/experiments/15_geomnorm_outdoor_scale/logs/%x_%j.err
 
 # RUN 15 -- geometry-normalised joint model, PLAIN BatchNorm, EVERYTHING AT
 # OUTDOOR SCALE (D_target = 87.309 m, run 07's mean robust SemanticKITTI diagonal).
@@ -38,7 +38,7 @@
 
 set -euo pipefail
 
-SNAP=/projects/vig/divs/SNAP
+SNAP=/projects/vig/divs/PDnorm_diagnosis
 RUN=$SNAP/experiments/15_geomnorm_outdoor_scale
 cd "$SNAP"
 mkdir -p "$RUN/logs"

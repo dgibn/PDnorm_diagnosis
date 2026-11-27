@@ -1,0 +1,14 @@
+[11198074] cuda context ok on d3170
+[11198074] arm: Outdoor   tag: scratch_forced_outdoor
+[11198074] FROM SCRATCH: no checkpoint loaded, 49.4M trainable parameters randomly initialised
+[11198074] DDP: 2 ranks, weights broadcast from rank 0, gradients averaged explicitly after each backward
+[11198074] mIoU before training
+[11198074]   indoor   0.0129 over 967 instances
+[11198074]   outdoor  0.0025 over 772 instances
+[11198074] 15000 optimizer steps, 2 rank(s) x 1 sample = effective batch 2, lr 0.0001 (warmup 3%), FROM SCRATCH
+[11198074] [rank0]: Traceback (most recent call last):
+[11198074] [rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 158.00 MiB. GPU 0 has a total capacity of 23.68 GiB of which 87.50 MiB is free. Including non-PyTorch memory, this process has 23.59 GiB memory in use. Of the allocated memory 22.95 GiB is allocated by PyTorch, and 209.79 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[11198074] Traceback (most recent call last):
+[11198074]     raise ChildFailedError(
+[11198074] torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+[11198074] tools/train_branch_conflict.py FAILED

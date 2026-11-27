@@ -6,8 +6,8 @@
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --output=/projects/vig/divs/SNAP/experiments/14_geomnorm_indoor_scale/logs/%x_%j.out
-#SBATCH --error=/projects/vig/divs/SNAP/experiments/14_geomnorm_indoor_scale/logs/%x_%j.err
+#SBATCH --output=/projects/vig/divs/PDnorm_diagnosis/experiments/14_geomnorm_indoor_scale/logs/%x_%j.out
+#SBATCH --error=/projects/vig/divs/PDnorm_diagnosis/experiments/14_geomnorm_indoor_scale/logs/%x_%j.err
 # Spy on the live pipeline before either run is submitted.  Builds the datasets
 # native and normalised, pulls the same val item through both, and asserts that
 # voxelisation and grid_coord are untouched while coord is recentred + scaled.
@@ -20,7 +20,7 @@ case "$ARM" in
   *) echo "usage: $0 [in|out]" >&2; exit 1 ;;
 esac
 
-SNAP=/projects/vig/divs/SNAP
+SNAP=/projects/vig/divs/PDnorm_diagnosis
 cd "$SNAP"
 # shellcheck disable=SC1091
 CONDA_BASE="${CONDA_BASE:-/shared/EL9/explorer/anaconda3/2024.06}"

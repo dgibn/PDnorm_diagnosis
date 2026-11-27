@@ -99,6 +99,7 @@ from semseg_data import (KEYS_INDOOR, KEYS_OUTDOOR, label_stats, one_sample,
 from train_semantickitti_scratch import SemanticKITTIFrames, read_frame_list
 from src.snap_semseg import SNAPSemSeg
 from src.ptv3_semseg import PTv3SemSeg
+from geometry_norm import insert_geometry_norm
 
 SPLITS = "/scratch/gupta.divyam/SNAP/splits"
 SCANNET_ROOT = "/scratch/gupta.divyam/scannet_pointcept/scannet"
@@ -284,6 +285,36 @@ def _signature(model):
 # data                                                                         #
 # --------------------------------------------------------------------------- #
 
+def _vox(args, dom):
+    """(grid, kwargs for the tbc builder) for `dom`.
+
+    Default: the domain's own grid, no pre-voxel scaling (runs 17-20).
+    --common-grid G (runs 21/22): coord is multiplied by the domain's
+    --geom-scale-* IMMEDIATELY BEFORE GridSample (tbc ScaleCoord: after every
+    metric augmentation, draws no RNG), and BOTH domains are voxelised at G in
+    the scaled frame -- so the voxel size is the same for the two domains.  The
+    recentring is then done by _geom() after SphereCrop with scale 1.0."""
+    native = args.indoor_grid if dom == "indoor" else args.outdoor_grid
+    if args.common_grid is None:
+        return native, {}
+    s = args.geom_scale_indoor if dom == "indoor" else args.geom_scale_outdoor
+    return args.common_grid, {"coord_scale": s}
+
+
+def _geom(args, dom, t, patches, label):
+    """Per-cloud recentre + per-domain rescale of `coord`, AFTER GridSample and
+    SphereCrop (experiments/_lib/geometry_norm.py, runs 14/15-geomnorm).  Off
+    unless --geom-scale-indoor/--geom-scale-outdoor are given, so runs 17/18
+    are unchanged.  grid_coord -- the voxelisation -- never moves."""
+    if args.geom_scale_indoor is None:
+        return
+    scale = args.geom_scale_indoor if dom == "indoor" else args.geom_scale_outdoor
+    if args.common_grid is not None:
+        scale = 1.0                     # already applied before GridSample (_vox)
+    insert_geometry_norm(t, scale, patches, recenter=args.geom_recenter,
+                         pct=args.geom_pct, label=label)
+
+
 def build(args):
     common = dict(num_prompt_points=8, num_object_points=5, test_mode=False,
                   test_cfg=None, use_random_clicks=False)
@@ -301,17 +332,21 @@ def build(args):
             log("  %s truncated to the first %d of %d" % (name, n, len(lst)))
     lists["indoor"], lists["outdoor"] = scenes[:n], frames[:n]
 
+    g, kw = _vox(args, "indoor")
     t, patches = semseg_transforms(tbc.indoor_transform, "train", "Indoor",
-                                   args.indoor_grid, args.indoor_point_max,
-                                   False, keys=KEYS_INDOOR)
+                                   g, args.indoor_point_max,
+                                   False, keys=KEYS_INDOOR, **kw)
+    _geom(args, "indoor", t, patches, "indoor train")
     log("  indoor patches: %s" % "; ".join(patches))
     sets[("indoor", "train")] = semantic_only(tbc.ScanNetSplit)(
         lists["indoor"], root=args.scannet_root, split="train", transform=t,
         is_scannet_20=args.scannet20, **common)
 
+    g, kw = _vox(args, "outdoor")
     t, patches = semseg_transforms(tbc.outdoor_transform, "train", "Outdoor",
-                                   args.outdoor_grid, args.outdoor_point_max,
-                                   False, keys=KEYS_OUTDOOR)
+                                   g, args.outdoor_point_max,
+                                   False, keys=KEYS_OUTDOOR, **kw)
+    _geom(args, "outdoor", t, patches, "outdoor train")
     log("  outdoor patches: %s" % "; ".join(patches))
     sets[("outdoor", "train")] = SemanticKITTIFrames(
         lists["outdoor"], root=args.semantickitti_root, split="train",
@@ -326,9 +361,13 @@ def build(args):
                  else read_frame_list(path))
         if args.val_limit:
             items = items[:args.val_limit]
-        t, _ = semseg_transforms(builder, "val",
-                                 "Indoor" if dom == "indoor" else "Outdoor",
-                                 grid, pmax, False, keys=keys)
+        g, kw = _vox(args, dom)
+        t, vpatches = semseg_transforms(builder, "val",
+                                        "Indoor" if dom == "indoor" else "Outdoor",
+                                        g, pmax, False, keys=keys, **kw)
+        _geom(args, dom, t, vpatches, "%s val" % dom)
+        if args.geom_scale_indoor is not None:
+            log("  %s val patches: %s" % (dom, "; ".join(vpatches)))
         if dom == "indoor":
             sets[(dom, "val")] = semantic_only(tbc.ScanNetSplit)(
                 items, root=args.scannet_root, split="val", transform=t,
@@ -418,7 +457,24 @@ def main():
                     help="pins PTv3's serialization order and the drop-path "
                          "masks for the val probe, so it repeats (CLAUDE.md 6)")
     ap.add_argument("--log-every", type=int, default=50)
+    ap.add_argument("--geom-scale-indoor", type=float, default=None,
+                    help="enable geometry normalisation: indoor coord scale "
+                         "(runs 14/15-geomnorm: 1.0 or 11.885152)")
+    ap.add_argument("--geom-scale-outdoor", type=float, default=None,
+                    help="outdoor coord scale (0.084139 or 1.0)")
+    ap.add_argument("--geom-pct", type=float, default=1.0,
+                    help="robust-box percentile for the recentring")
+    ap.add_argument("--geom-no-recenter", dest="geom_recenter",
+                    action="store_false", default=True)
+    ap.add_argument("--common-grid", type=float, default=None,
+                    help="with --geom-scale-*: scale BEFORE GridSample and voxelise "
+                         "both domains at this one grid (runs 21/22). Default: "
+                         "scale after GridSample, per-domain grids (runs 19/20)")
     args = ap.parse_args()
+    if (args.geom_scale_indoor is None) != (args.geom_scale_outdoor is None):
+        raise SystemExit("give both --geom-scale-indoor and --geom-scale-outdoor, or neither")
+    if args.common_grid is not None and args.geom_scale_indoor is None:
+        raise SystemExit("--common-grid needs --geom-scale-indoor/--geom-scale-outdoor")
 
     if args.pdnorm:
         raise SystemExit(

@@ -6,15 +6,15 @@
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --output=/projects/vig/divs/SNAP/experiments/12_pdnorm_joint/logs/%x_%j.out
-#SBATCH --error=/projects/vig/divs/SNAP/experiments/12_pdnorm_joint/logs/%x_%j.err
+#SBATCH --output=/projects/vig/divs/PDnorm_diagnosis/experiments/12_pdnorm_joint/logs/%x_%j.out
+#SBATCH --error=/projects/vig/divs/PDnorm_diagnosis/experiments/12_pdnorm_joint/logs/%x_%j.err
 # Run 12's PDNorm joint vs run 11's specialists, ALL layers (norms included),
 # at step 15,000 -- the only step at which both sides exist.  a6000: the probe
 # needs ~23 GiB and OOMs on a5000.  Six fwd+bwd passes, one model on the card
 # at a time.  Data pipeline is run 11's / run 12's: no-00 SemKITTI list,
 # SemKITTI SphereCrop 96,000, ScanNet 102,400.
 set -euo pipefail
-SNAP=/projects/vig/divs/SNAP
+SNAP=/projects/vig/divs/PDnorm_diagnosis
 RUN=$SNAP/experiments/12_pdnorm_joint
 cd "$SNAP"
 source "$(conda info --base)/etc/profile.d/conda.sh"

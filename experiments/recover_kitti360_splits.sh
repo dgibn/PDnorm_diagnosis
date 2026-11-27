@@ -5,8 +5,8 @@
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=64G
-#SBATCH --output=/projects/vig/divs/SNAP/dg_logs/%x_%j.out
-#SBATCH --error=/projects/vig/divs/SNAP/dg_logs/%x_%j.err
+#SBATCH --output=/projects/vig/divs/PDnorm_diagnosis/dg_logs/%x_%j.out
+#SBATCH --error=/projects/vig/divs/PDnorm_diagnosis/dg_logs/%x_%j.err
 
 # Recover per-sweep semantic + instance labels for every frame in the KITTI-360
 # train and val splits. KITTI-360 ships labels only on the accumulated tiles, so
@@ -25,7 +25,7 @@
 
 set -euo pipefail
 
-SNAP=/projects/vig/divs/SNAP
+SNAP=/projects/vig/divs/PDnorm_diagnosis
 PY=/projects/vig/divs/envs/UFM/bin/python
 SPLITS=/scratch/gupta.divyam/SNAP/splits/kitti360
 ROOT=/scratch/gupta.divyam/KITTI-360

@@ -6,8 +6,8 @@
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=96G
-#SBATCH --output=/projects/vig/divs/SNAP/experiments/16_val_conflict_probe/logs/%x_%j.out
-#SBATCH --error=/projects/vig/divs/SNAP/experiments/16_val_conflict_probe/logs/%x_%j.err
+#SBATCH --output=/projects/vig/divs/PDnorm_diagnosis/experiments/16_val_conflict_probe/logs/%x_%j.out
+#SBATCH --error=/projects/vig/divs/PDnorm_diagnosis/experiments/16_val_conflict_probe/logs/%x_%j.err
 # RUN 16 -- the domain conflict probed on 32 FROZEN VAL PAIRS every 100 steps.
 #
 # Runs 04-13 report cos(grad indoor, grad outdoor) at ONE val cloud per domain.
@@ -30,7 +30,7 @@
 #   sbatch experiments/16_val_conflict_probe/run.sh     # full, ~8 h
 #   bash   experiments/16_val_conflict_probe/smoke.sh   # pre-flight, 40 steps
 set -euo pipefail
-SNAP=/projects/vig/divs/SNAP
+SNAP=/projects/vig/divs/PDnorm_diagnosis
 RUN=$SNAP/experiments/16_val_conflict_probe
 cd "$SNAP"
 source "$(conda info --base)/etc/profile.d/conda.sh"

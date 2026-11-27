@@ -5,16 +5,16 @@
 #SBATCH --nodes=1
 #SBATCH --gres=gpu:a6000:2
 #SBATCH --cpus-per-task=12
-#SBATCH --output=/projects/vig/divs/SNAP/dg_logs/%x_%j.out
-#SBATCH --error=/projects/vig/divs/SNAP/dg_logs/%x_%j.err
+#SBATCH --output=/projects/vig/divs/PDnorm_diagnosis/dg_logs/%x_%j.out
+#SBATCH --error=/projects/vig/divs/PDnorm_diagnosis/dg_logs/%x_%j.err
 
 set -euo pipefail
 
-DG_LOGS=/projects/vig/divs/SNAP/dg_logs
+DG_LOGS=/projects/vig/divs/PDnorm_diagnosis/dg_logs
 RUN_DIR=$DG_LOGS/${SLURM_JOB_NAME}_${SLURM_JOB_ID}
 mkdir -p "$RUN_DIR"
 
-cd /projects/vig/divs/SNAP            # so checkpoints/ and data_examples/ resolve
+cd /projects/vig/divs/PDnorm_diagnosis            # so checkpoints/ and data_examples/ resolve
 # source /projects/vig/divs/envs/UFM/bin/activate     # or: conda activate UFM
 
 echo "job $SLURM_JOB_ID on $(hostname)"

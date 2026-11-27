@@ -37,3 +37,7 @@ __pycache__/
 
 # --- not tracked ---
 experiments/mIOUS.ipynb
+
+# --- local log folders: kept on disk, not tracked ---
+dg_logs/
+dev_logs/

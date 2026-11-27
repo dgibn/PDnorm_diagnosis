@@ -6,8 +6,8 @@
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --output=/projects/vig/divs/SNAP/experiments/13_pdnorm_lockstep_triplet/logs/%x_%j.out
-#SBATCH --error=/projects/vig/divs/SNAP/experiments/13_pdnorm_lockstep_triplet/logs/%x_%j.err
+#SBATCH --output=/projects/vig/divs/PDnorm_diagnosis/experiments/13_pdnorm_lockstep_triplet/logs/%x_%j.out
+#SBATCH --error=/projects/vig/divs/PDnorm_diagnosis/experiments/13_pdnorm_lockstep_triplet/logs/%x_%j.err
 # Run 13 pre-flight: 40 real steps through the full path.  Output goes to
 # _throwaway/ so the figure scripts' glob never picks it up as an arm (CLAUDE.md 6).
 # What to check in the log before launching the full run:
@@ -17,7 +17,7 @@
 #   - the drift rows carry the norms: n_shared per norm module > 0
 #   - OOM count over 40 steps (run 11's smoke OOM'd 7/40 before the 96,000 cap)
 set -euo pipefail
-SNAP=/projects/vig/divs/SNAP
+SNAP=/projects/vig/divs/PDnorm_diagnosis
 exec bash "$SNAP/experiments/13_pdnorm_lockstep_triplet/run.sh" \
     --steps 40 --conflict-every 10 --val-limit 2 \
     --tag pdnorm_lockstep_smoke \

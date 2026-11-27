@@ -5,13 +5,13 @@
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
-#SBATCH --output=/projects/vig/divs/SNAP/experiments/15_geomnorm_outdoor_scale/logs/%x_%j.out
-#SBATCH --error=/projects/vig/divs/SNAP/experiments/15_geomnorm_outdoor_scale/logs/%x_%j.err
+#SBATCH --output=/projects/vig/divs/PDnorm_diagnosis/experiments/15_geomnorm_outdoor_scale/logs/%x_%j.out
+#SBATCH --error=/projects/vig/divs/PDnorm_diagnosis/experiments/15_geomnorm_outdoor_scale/logs/%x_%j.err
 
 # CPU only, ~1 min.  Safe to run mid-run: load() falls back to the _partial
 # JSON when the final one is absent.
 set -euo pipefail
-SNAP=/projects/vig/divs/SNAP
+SNAP=/projects/vig/divs/PDnorm_diagnosis
 RUN=$SNAP/experiments/15_geomnorm_outdoor_scale
 cd "$SNAP"
 CONDA_BASE="${CONDA_BASE:-/shared/EL9/explorer/anaconda3/2024.06}"

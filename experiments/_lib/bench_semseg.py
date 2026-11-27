@@ -80,6 +80,6 @@ for split, lbl in (("train", "interactive indoor M=8 (train)"),
     res[lbl]["prompts"] = float(np.mean(seen)) if seen else None
     tbc.log("    prompts/step %.1f" % res[lbl]["prompts"])
 
-out = "/projects/vig/divs/SNAP/experiments/_throwaway/semseg_smoke/bench_semseg.json"
+out = "/projects/vig/divs/PDnorm_diagnosis/experiments/_throwaway/semseg_smoke/bench_semseg.json"
 json.dump(res, open(out, "w"), indent=1)
 tbc.log("wrote %s" % out)

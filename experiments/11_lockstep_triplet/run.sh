@@ -6,8 +6,8 @@
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --output=/projects/vig/divs/SNAP/experiments/11_lockstep_triplet/logs/%x_%j.out
-#SBATCH --error=/projects/vig/divs/SNAP/experiments/11_lockstep_triplet/logs/%x_%j.err
+#SBATCH --output=/projects/vig/divs/PDnorm_diagnosis/experiments/11_lockstep_triplet/logs/%x_%j.out
+#SBATCH --error=/projects/vig/divs/PDnorm_diagnosis/experiments/11_lockstep_triplet/logs/%x_%j.err
 # Joint + ScanNet-only + SemKITTI-only trained in lockstep from ONE init, probed
 # together every 50 steps with a fixed serialization seed.  Protocol = run 10's,
 # EXCEPT SemanticKITTI sequence 00 is excluded (its labels were deleted Nov 4):
@@ -19,7 +19,7 @@
 #   sbatch experiments/11_lockstep_triplet/run.sh --steps 40 --conflict-every 10 \
 #       --val-limit 2 --tag smoke --plot-dir experiments/_throwaway/lockstep_smoke  # smoke
 set -euo pipefail
-SNAP=/projects/vig/divs/SNAP
+SNAP=/projects/vig/divs/PDnorm_diagnosis
 RUN=$SNAP/experiments/11_lockstep_triplet
 cd "$SNAP"
 source "$(conda info --base)/etc/profile.d/conda.sh"

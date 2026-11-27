@@ -103,7 +103,7 @@ drives model.forward() / model.compute_loss() directly.
 
 Usage
 -----
-    export PYTHONPATH=/projects/vig/divs/SNAP
+    export PYTHONPATH=/projects/vig/divs/PDnorm_diagnosis
     python experiments/_lib/train_branch_conflict.py --force-domain Indoor  --tag indoor_forced
     python experiments/_lib/train_branch_conflict.py --force-domain Outdoor --tag outdoor_forced
     python experiments/_lib/train_branch_conflict.py --force-domain Outdoor --geom-to-forced \

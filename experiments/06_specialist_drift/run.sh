@@ -6,8 +6,8 @@
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --output=/projects/vig/divs/SNAP/experiments/06_specialist_drift/logs/%x_%j.out
-#SBATCH --error=/projects/vig/divs/SNAP/experiments/06_specialist_drift/logs/%x_%j.err
+#SBATCH --output=/projects/vig/divs/PDnorm_diagnosis/experiments/06_specialist_drift/logs/%x_%j.out
+#SBATCH --error=/projects/vig/divs/PDnorm_diagnosis/experiments/06_specialist_drift/logs/%x_%j.err
 
 # Per-domain drift: how far the JOINT model's gradient has moved from the
 # gradient that domain's OWN specialist wants, on the same held-out sample.
@@ -24,7 +24,7 @@
 
 set -euo pipefail
 
-SNAP=/projects/vig/divs/SNAP
+SNAP=/projects/vig/divs/PDnorm_diagnosis
 RUN=$SNAP/experiments/06_specialist_drift
 cd "$SNAP"
 mkdir -p "$RUN/logs"

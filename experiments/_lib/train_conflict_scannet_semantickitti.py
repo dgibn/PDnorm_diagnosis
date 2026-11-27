@@ -59,7 +59,7 @@ Everything else is forwarded to train_branch_conflict.py's parser untouched.
 
 Usage
 -----
-    export PYTHONPATH=/projects/vig/divs/SNAP
+    export PYTHONPATH=/projects/vig/divs/PDnorm_diagnosis
     python experiments/_lib/train_conflict_scannet_semantickitti.py \
         --scratch --steps 15000 --lr 1e-4 --clip-grad 1.0 \
         --conflict-every 50 --tag nopdnorm_sn_sk \

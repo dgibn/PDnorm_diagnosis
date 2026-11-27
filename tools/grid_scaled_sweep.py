@@ -46,7 +46,7 @@ exactly as it does in cell 7 -- and for a cloud at its own branch s = 1.0, so
 `scaled` is a pure repeat of `centred` and the gap between them reads as the noise
 floor.
 
-    PYTHONPATH=/projects/vig/divs/SNAP /projects/vig/divs/envs/UFM/bin/python \
+    PYTHONPATH=/projects/vig/divs/PDnorm_diagnosis /projects/vig/divs/envs/UFM/bin/python \
         tools/grid_scaled_sweep.py
 
 Needs a GPU, so it goes through srun. Results are cached and fingerprinted exactly as

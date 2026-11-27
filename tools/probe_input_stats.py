@@ -25,7 +25,7 @@ objects collapse into single voxels and the GT goes with them.
     python tools/probe_input_stats.py --out FILE      # also write the report
 
 Run it with the env that has spconv/torch, e.g.
-    PYTHONPATH=/projects/vig/divs/SNAP /projects/vig/divs/envs/UFM/bin/python \
+    PYTHONPATH=/projects/vig/divs/PDnorm_diagnosis /projects/vig/divs/envs/UFM/bin/python \
         tools/probe_input_stats.py
 """
 

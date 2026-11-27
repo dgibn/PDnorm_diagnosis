@@ -237,7 +237,7 @@ def main():
                                                           str(exc)[:200])}
 
     out = args.out or os.path.join(
-        "/projects/vig/divs/SNAP/experiments/_throwaway/semseg_smoke",
+        "/projects/vig/divs/PDnorm_diagnosis/experiments/_throwaway/semseg_smoke",
         "smoke_semseg.json" if args.head == "snap" else "smoke_semseg_ptv3.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w") as f:

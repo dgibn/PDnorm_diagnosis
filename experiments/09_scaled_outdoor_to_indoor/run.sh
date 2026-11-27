@@ -6,8 +6,8 @@
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --output=/projects/vig/divs/SNAP/experiments/09_scaled_outdoor_to_indoor/logs/%x_%j.out
-#SBATCH --error=/projects/vig/divs/SNAP/experiments/09_scaled_outdoor_to_indoor/logs/%x_%j.err
+#SBATCH --output=/projects/vig/divs/PDnorm_diagnosis/experiments/09_scaled_outdoor_to_indoor/logs/%x_%j.out
+#SBATCH --error=/projects/vig/divs/PDnorm_diagnosis/experiments/09_scaled_outdoor_to_indoor/logs/%x_%j.err
 
 # ARM B: SemanticKITTI scaled DOWN x0.084139 to ScanNet's mean robust diagonal.
 # plain BatchNorm/LayerNorm parameters -- the `nopdnorm` arm, on the two
@@ -40,7 +40,7 @@
 
 set -euo pipefail
 
-SNAP=/projects/vig/divs/SNAP
+SNAP=/projects/vig/divs/PDnorm_diagnosis
 RUN=$SNAP/experiments/09_scaled_outdoor_to_indoor
 cd "$SNAP"
 mkdir -p "$RUN/logs"

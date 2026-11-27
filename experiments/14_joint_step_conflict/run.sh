@@ -6,8 +6,8 @@
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --output=/projects/vig/divs/SNAP/experiments/14_joint_step_conflict/logs/%x_%j.out
-#SBATCH --error=/projects/vig/divs/SNAP/experiments/14_joint_step_conflict/logs/%x_%j.err
+#SBATCH --output=/projects/vig/divs/PDnorm_diagnosis/experiments/14_joint_step_conflict/logs/%x_%j.out
+#SBATCH --error=/projects/vig/divs/PDnorm_diagnosis/experiments/14_joint_step_conflict/logs/%x_%j.err
 # RUN 14 -- the domain conflict between the REAL TRAINING GRADIENTS of
 # consecutive steps, averaged over 100-step bins.  Joint model only, PDNorm OFF.
 #
@@ -37,7 +37,7 @@
 #   sbatch experiments/14_joint_step_conflict/run.sh     # full, ~5.5 h
 #   bash   experiments/14_joint_step_conflict/smoke.sh   # pre-flight, 40 steps
 set -euo pipefail
-SNAP=/projects/vig/divs/SNAP
+SNAP=/projects/vig/divs/PDnorm_diagnosis
 RUN=$SNAP/experiments/14_joint_step_conflict
 cd "$SNAP"
 source "$(conda info --base)/etc/profile.d/conda.sh"

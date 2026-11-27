@@ -6,8 +6,8 @@
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --output=/projects/vig/divs/SNAP/experiments/12_pdnorm_joint/logs/%x_%j.out
-#SBATCH --error=/projects/vig/divs/SNAP/experiments/12_pdnorm_joint/logs/%x_%j.err
+#SBATCH --output=/projects/vig/divs/PDnorm_diagnosis/experiments/12_pdnorm_joint/logs/%x_%j.out
+#SBATCH --error=/projects/vig/divs/PDnorm_diagnosis/experiments/12_pdnorm_joint/logs/%x_%j.err
 # Run 12 pre-flight, before the ~4 h job.
 #
 #   1. check_pdnorm_wiring.py -- asserts with a spy on PDNorm.forward that
@@ -28,7 +28,7 @@
 #
 #   sbatch experiments/12_pdnorm_joint/smoke.sh
 set -euo pipefail
-SNAP=/projects/vig/divs/SNAP
+SNAP=/projects/vig/divs/PDnorm_diagnosis
 RUN=$SNAP/experiments/12_pdnorm_joint
 cd "$SNAP"
 source "$(conda info --base)/etc/profile.d/conda.sh"

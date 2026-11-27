@@ -4,14 +4,14 @@
 #SBATCH --time=01:00:00
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
-#SBATCH --output=/projects/vig/divs/SNAP/experiments/11_lockstep_triplet/logs/%x_%j.out
-#SBATCH --error=/projects/vig/divs/SNAP/experiments/11_lockstep_triplet/logs/%x_%j.err
+#SBATCH --output=/projects/vig/divs/PDnorm_diagnosis/experiments/11_lockstep_triplet/logs/%x_%j.out
+#SBATCH --error=/projects/vig/divs/PDnorm_diagnosis/experiments/11_lockstep_triplet/logs/%x_%j.err
 # Every run-11 figure, CPU only.  Reads lockstep_<tag>.json (or _partial.json).
 #   bash experiments/11_lockstep_triplet/make_figures.sh          # now, partial ok
 #   sbatch --dependency=afterok:<run11 job> .../make_figures.sh   # after the run
 set -euo pipefail
-LIB=/projects/vig/divs/SNAP/experiments/_lib
-RUN=/projects/vig/divs/SNAP/experiments/11_lockstep_triplet
+LIB=/projects/vig/divs/PDnorm_diagnosis/experiments/_lib
+RUN=/projects/vig/divs/PDnorm_diagnosis/experiments/11_lockstep_triplet
 PY=/projects/vig/divs/envs/UFM/bin/python
 cd "$LIB"
 echo "== heatmaps: whole model (244 layers) + per block (15) + inner layers per block"

@@ -6,8 +6,8 @@
 #SBATCH --gres=gpu:a6000:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --output=/projects/vig/divs/SNAP/experiments/03_semantickitti_scratch_fixed/logs/%x_%j.out
-#SBATCH --error=/projects/vig/divs/SNAP/experiments/03_semantickitti_scratch_fixed/logs/%x_%j.err
+#SBATCH --output=/projects/vig/divs/PDnorm_diagnosis/experiments/03_semantickitti_scratch_fixed/logs/%x_%j.out
+#SBATCH --error=/projects/vig/divs/PDnorm_diagnosis/experiments/03_semantickitti_scratch_fixed/logs/%x_%j.err
 
 # SNAP from scratch, plain BatchNorm, SemanticKITTI only.
 # See experiments/_lib/train_semantickitti_scratch.py for what is measured and why.
@@ -17,7 +17,7 @@
 
 set -euo pipefail
 
-SNAP=/projects/vig/divs/SNAP
+SNAP=/projects/vig/divs/PDnorm_diagnosis
 RUN=$SNAP/experiments/03_semantickitti_scratch_fixed
 cd "$SNAP"
 mkdir -p "$RUN/logs"

@@ -22,6 +22,40 @@ measured in a run; numbers quoted are from executed cells, not estimates.
 > and `_legacy_oct19_branch_conflict/` were left in SNAP. The `run.sh` launchers
 > still `cd` into SNAP. See README.md.
 
+> **Nov 27 — `SNAP/` deleted; this repo is now the only copy.** Everything in the old
+> `SNAP/` was transferred here first (`rsync --ignore-existing`, then a dry run showed 0
+> missing files and matching sizes for `checkpoints/`, `experiments/`, `plots/`,
+> `data_cache/`, `assets/`). Paths: `/projects/vig/divs/SNAP` is
+> now `/projects/vig/divs/PDnorm_diagnosis` in every `.py` and `.sh` file; `grep` finds
+> no remaining references in code. Historical mentions of `SNAP/` in this document are
+> left as written.
+>
+> **Decisions made in the merge:**
+> - `experiments/_lib/train_epoch_conflict.py` — taken from the old `SNAP/` copy (Nov 25
+>   version with the geometry-norm and `--common-grid` options that runs 19–22 used),
+>   with its hardcoded path replaced by the `SNAP_ROOT` form.
+> - Where the copies differed only by the `SNAP_ROOT` environment-variable fallback, this
+>   repo's version was kept (`tools/grid_scaled_sweep.py`, `tools/preprocess_scannet.py`,
+>   and the `_lib/` launch scripts).
+> - `README.md`, `CLAUDE.md`, `.gitignore`: this repo's versions kept. The old
+>   `SNAP/.gitignore` also excluded `dev_logs/` and `dev_checkpoints/`; not carried over.
+> - **Nov 27 — `dg_logs/` and `dev_logs/` deleted** on request. `dg_logs/` held SLURM
+>   `.out`/`.err` files from the earlier diagnostic and smoke jobs; `dev_logs/` held three
+>   Dec-2025 single-mask test logs. Nothing in the code reads them. The launch scripts
+>   write SLURM output to `logs/` inside each run folder, so `sbatch` needs no `dg_logs/`.
+> - Not carried over, because deleted in the old `SNAP/` working tree:
+>   `Evaluation.md`, `ipython_demo_support/utils.py`.
+> - The old `SNAP/` git history (upstream `neu-vi/SNAP` commits and its 14 uncommitted
+>   changes) is gone from disk. The only retained history is this repo's git. The
+>   uncommitted code changes exist here as files; `src/snap.py` was already identical.
+>
+> **Still not in git:** `.gitignore` excludes checkpoints, JSON, NPZ, PNG and logs, so the
+> results exist only on disk. Nothing in this repo has been committed for the Nov 27
+> merge; commit when you decide what to track.
+>
+> **Doc drift:** `/projects/vig/divs/CLAUDE.md` (Nov 17) and the old `SNAP/CLAUDE.md`
+> (Nov 23) are superseded by this file.
+
 ---
 
 ## 1. The work

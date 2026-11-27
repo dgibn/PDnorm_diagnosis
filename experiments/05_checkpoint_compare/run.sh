@@ -6,8 +6,8 @@
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --output=/projects/vig/divs/SNAP/experiments/05_checkpoint_compare/logs/%x_%j.out
-#SBATCH --error=/projects/vig/divs/SNAP/experiments/05_checkpoint_compare/logs/%x_%j.err
+#SBATCH --output=/projects/vig/divs/PDnorm_diagnosis/experiments/05_checkpoint_compare/logs/%x_%j.out
+#SBATCH --error=/projects/vig/divs/PDnorm_diagnosis/experiments/05_checkpoint_compare/logs/%x_%j.err
 
 # ScanNet-vs-SemanticKITTI gradient conflict probed at several sets of weights.
 #
@@ -23,7 +23,7 @@
 
 set -euo pipefail
 
-SNAP=/projects/vig/divs/SNAP
+SNAP=/projects/vig/divs/PDnorm_diagnosis
 RUN=$SNAP/experiments/05_checkpoint_compare
 cd "$SNAP"
 mkdir -p "$RUN/logs"

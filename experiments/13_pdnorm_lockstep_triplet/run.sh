@@ -6,8 +6,8 @@
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --output=/projects/vig/divs/SNAP/experiments/13_pdnorm_lockstep_triplet/logs/%x_%j.out
-#SBATCH --error=/projects/vig/divs/SNAP/experiments/13_pdnorm_lockstep_triplet/logs/%x_%j.err
+#SBATCH --output=/projects/vig/divs/PDnorm_diagnosis/experiments/13_pdnorm_lockstep_triplet/logs/%x_%j.out
+#SBATCH --error=/projects/vig/divs/PDnorm_diagnosis/experiments/13_pdnorm_lockstep_triplet/logs/%x_%j.err
 # RUN 13 -- run 11's lockstep triplet, with PDNorm ON.  ~12 h on an a6000.
 #
 # Joint + ScanNet-only + SemKITTI-only from ONE init, deep-copied twice, trained
@@ -38,7 +38,7 @@
 #   sbatch experiments/13_pdnorm_lockstep_triplet/run.sh     # full, ~12 h
 #   bash   experiments/13_pdnorm_lockstep_triplet/smoke.sh   # pre-flight, 40 steps
 set -euo pipefail
-SNAP=/projects/vig/divs/SNAP
+SNAP=/projects/vig/divs/PDnorm_diagnosis
 RUN=$SNAP/experiments/13_pdnorm_lockstep_triplet
 cd "$SNAP"
 source "$(conda info --base)/etc/profile.d/conda.sh"

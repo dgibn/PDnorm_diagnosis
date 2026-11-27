@@ -1,7 +1,0 @@
-[11198216] cuda context ok on d3167
-[11198216] arm: Outdoor   tag: scratch_forced_outdoor
-[11198216] FROM SCRATCH: no checkpoint loaded, 49.4M trainable parameters randomly initialised
-[11198216] mIoU before training
-[11198216]   indoor   0.0129 over 967 instances
-[11198216]   outdoor  0.0025 over 772 instances
-[11198216] 15000 optimizer steps, 1 rank(s) x 1 sample = effective batch 1, lr 0.0001 (warmup 3%), FROM SCRATCH

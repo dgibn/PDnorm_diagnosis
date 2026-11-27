@@ -25,7 +25,7 @@ measured in a run; numbers quoted are from executed cells, not estimates.
 > **Nov 27 — `SNAP/` deleted; this repo is now the only copy.** Everything in the old
 > `SNAP/` was transferred here first (`rsync --ignore-existing`, then a dry run showed 0
 > missing files and matching sizes for `checkpoints/`, `experiments/`, `plots/`,
-> `data_cache/`, `assets/`, `dg_logs/`, `dev_logs/`). Paths: `/projects/vig/divs/SNAP` is
+> `data_cache/`, `assets/`). Paths: `/projects/vig/divs/SNAP` is
 > now `/projects/vig/divs/PDnorm_diagnosis` in every `.py` and `.sh` file; `grep` finds
 > no remaining references in code. Historical mentions of `SNAP/` in this document are
 > left as written.
@@ -39,6 +39,10 @@ measured in a run; numbers quoted are from executed cells, not estimates.
 >   and the `_lib/` launch scripts).
 > - `README.md`, `CLAUDE.md`, `.gitignore`: this repo's versions kept. The old
 >   `SNAP/.gitignore` also excluded `dev_logs/` and `dev_checkpoints/`; not carried over.
+> - **Nov 27 — `dg_logs/` and `dev_logs/` deleted** on request. `dg_logs/` held SLURM
+>   `.out`/`.err` files from the earlier diagnostic and smoke jobs; `dev_logs/` held three
+>   Dec-2025 single-mask test logs. Nothing in the code reads them. The launch scripts
+>   write SLURM output to `logs/` inside each run folder, so `sbatch` needs no `dg_logs/`.
 > - Not carried over, because deleted in the old `SNAP/` working tree:
 >   `Evaluation.md`, `ipython_demo_support/utils.py`.
 > - The old `SNAP/` git history (upstream `neu-vi/SNAP` commits and its 14 uncommitted
